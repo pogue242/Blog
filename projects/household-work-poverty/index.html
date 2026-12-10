@@ -19,9 +19,59 @@
 
   <p><i>Revised version coming soon.</i></p>
 
+  <h3>Charts</h3>
+
+  <figure class="figure">
+    <a href="charts/03_poverty_by_percent_household_working.png"><img loading="lazy" src="charts/03_poverty_by_percent_household_working.png" alt="Bar chart: official poverty rate falls as the share of the household that works rises."></a>
+    <figcaption>Poverty by share of the household that works.</figcaption>
+  </figure>
+  <figure class="figure">
+    <a href="charts/04_poverty_by_hours_per_member.png"><img loading="lazy" src="charts/04_poverty_by_hours_per_member.png" alt="Bar chart: poverty rate by hours worked per household member."></a>
+    <figcaption>Poverty by hours worked per household member.</figcaption>
+  </figure>
+  <figure class="figure">
+    <a href="charts/07_nonworker_composition.png"><img loading="lazy" src="charts/07_nonworker_composition.png" alt="Chart: who NYC's non-workers are, by type."></a>
+    <figcaption>Who the non-workers are.</figcaption>
+  </figure>
+  <figure class="figure">
+    <a href="charts/08_poverty_by_nonworker_type.png"><img loading="lazy" src="charts/08_poverty_by_nonworker_type.png" alt="Bar chart: poverty rate by type of non-worker."></a>
+    <figcaption>Poverty by type of non-worker.</figcaption>
+  </figure>
+  <figure class="figure">
+    <a href="charts/02_worker_share_by_borough.png"><img loading="lazy" src="charts/02_worker_share_by_borough.png" alt="Bar chart: share of residents who work, by borough."></a>
+    <figcaption>Share who work, by borough.</figcaption>
+  </figure>
+  <figure class="figure">
+    <a href="charts/12_poverty_by_work_status_and_borough.png"><img loading="lazy" src="charts/12_poverty_by_work_status_and_borough.png" alt="Bar chart: poverty for workers and non-workers in each borough."></a>
+    <figcaption>Poverty by work status and borough.</figcaption>
+  </figure>
+  <figure class="figure">
+    <a href="charts/13_puma_nonworkers_vs_poverty.png"><img loading="lazy" src="charts/13_puma_nonworkers_vs_poverty.png" alt="Scatter plot: neighborhoods (PUMAs) with more non-workers have more poverty."></a>
+    <figcaption>Each dot is a neighborhood (PUMA): share of non-workers vs. poverty.</figcaption>
+  </figure>
+  <figure class="figure">
+    <a href="charts/M01_market_poverty_by_percent_family_working.png"><img loading="lazy" src="charts/M01_market_poverty_by_percent_family_working.png" alt="Bar chart: NYC market poverty next to Bruenig's US numbers, by share of the family working."></a>
+    <figcaption>NYC (green) next to Bruenig's US numbers (red), measured his way: market poverty by share of the family working.</figcaption>
+  </figure>
+  <figure class="figure">
+    <a href="charts/M04_market_poverty_by_nonworker_type_vs_us.png"><img loading="lazy" src="charts/M04_market_poverty_by_nonworker_type_vs_us.png" alt="Bar chart: NYC vs US market poverty by non-worker type."></a>
+    <figcaption>NYC vs. US market poverty, by non-worker type.</figcaption>
+  </figure>
+
+  <details>
+    <summary>All 28 charts</summary>
+    <div class="thumbgrid" id="allcharts" style="margin-top:10px"></div>
+  </details>
+
   <footer id="site-footer"></footer>
 </div>
 </div>
 <script src="../../assets/site.js"></script>
+<script>
+const ALL = ["01_work_status_nyc","02_worker_share_by_borough","03_poverty_by_percent_household_working","04_poverty_by_hours_per_member","05a_share_by_nonworker_count","05b_poverty_by_nonworker_count","06a_share_by_worker_count","06b_poverty_by_worker_count","07_nonworker_composition","08_poverty_by_nonworker_type","09_nonworker_composition_by_borough","10_poverty_by_nonworker_type_by_borough","11_poverty_by_nonworker_count_by_borough","12_poverty_by_work_status_and_borough","13_puma_nonworkers_vs_poverty","14_percent_household_working_by_percentile","15_nonworkers_in_household_by_percentile","16_net_workers_by_percentile","17_hours_per_household_member_by_percentile","19_poverty_by_net_workers","20_poverty_matrix_workers_by_nonworkers","21_poor_population_by_nonworker_count","22_poverty_bands_by_nonworker_count","M01_market_poverty_by_percent_family_working","M02_market_poverty_by_hours_per_member","M03_nonworker_composition_vs_us","M04_market_poverty_by_nonworker_type_vs_us","M05_nyc_market_vs_after_benefits_by_type"];
+const nice = s => s.replace(/^M?\d+[ab]?_/, "").replace(/_/g, " ").replace(/\bvs us\b/, "vs. US").replace(/\bnyc\b/, "NYC").replace(/\bpuma\b/, "PUMA");
+document.getElementById("allcharts").innerHTML = ALL.map(f =>
+  `<a href="charts/${f}.png"><img loading="lazy" src="charts/${f}.png" alt="">${nice(f)}</a>`).join("");
+</script>
 </body>
 </html>
