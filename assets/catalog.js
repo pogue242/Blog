@@ -210,6 +210,7 @@
       <div class="body">${viewHTML(it)}</div>`;
     sizeDialog();
     $("full").showModal();
+    document.dispatchEvent(new CustomEvent("catalog:card", { detail: { item: it, el: $("full").querySelector(".body") } }));
     const x = $("x");
     x.onclick = () => $("full").close();
     x.onkeydown = e => { if (e.key === "Enter" || e.key === " ") $("full").close(); };
