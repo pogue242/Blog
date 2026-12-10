@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matteo - Projects</title>
+<meta name="description" content="Projects by Matteo: NYC housing and zoning, poverty, transit and data tools.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-root="" data-page="projects">
+<div class="window">
+<div class="inner">
+  <header id="site-header"><h1>Matteo</h1></header>
+  <noscript><p><a href="index.html">Home</a> | <a href="projects.html">Projects</a> | <a href="resume.html">Resume &amp; Jobs</a> | <a href="thoughts.html">Random Thoughts</a> | <a href="charts.html">Interesting Charts</a></p></noscript>
+
+  <ul class="projects">
+    <li data-shots="lot-profiler">
+      <a class="name" href="https://pogue242.github.io/lot-profiler/">Lot Profiler</a>
+      <span class="what">Interactive map of New York City lots that lets you analyze land use, built FAR, non-complying and non-conforming lots, and maximum FAR (my calculation). You can analyze neighborhoods, transit walksheds, and more. NYC ZoLa and Population FactFinder have also been integrated. This project started with ArcGIS and MySQL, where I analyzed and calculated the maximum FAR of
+        <a href="https://drive.google.com/file/d/1-AQjBtvyj_RabWHPAGP7dcc4cNxpxicn/view">5 Brooklyn neighborhoods</a>
+        (max FAR for Boro Park and R6 within wide streets are slightly off in the older version).</span>
+    </li>
+    <li data-shots="household-work-poverty">
+      <a class="name" href="projects/household-work-poverty/index.html">Household Work Structure and Poverty in NYC</a>
+      <span class="what">An NYC version of Matt Bruenig's "Simple Math of Poverty." Who in a household works, who doesn't, and why, and what that does to poverty, by borough. Originally started as a class project, but working on updating it to fix some errors.</span>
+    </li>
+    <li data-shots="ace-bus-lanes">
+      <a class="name" href="https://mhc-datathon.github.io/Dataneers/ACE">ACE Bus Lane Enforcement</a> <span class="ext">(MHC × MTA Datathon finalist)</span>
+      <span class="what">An interactive story map of the MTA's bus-lane cameras. ACE corridors saw 4–5% faster buses, more where congestion pricing also applies, and 2.4% of offenders account for 19.7% of violations. Will update it soon as it has not been updated since the MHC++ x MTA finalist presentation.</span>
+    </li>
+    <li data-shots="swinglab">
+      <a class="name" href="https://flying-sycamore-3znkbzs.vercel.app/">SwingLab</a> <span class="ext">(Hack Knight)</span>
+      <span class="what">iPhone LiDAR video in, 3D baseball swing analysis out. Pose tracking plus depth gives 23 swing features; a model trained on 677 swings predicts bat speed within ±3.1 mph, and an AI coach writes a training plan.</span>
+    </li>
+  </ul>
+
+  <footer id="site-footer"></footer>
+</div>
+</div>
+<script src="assets/site.js"></script>
+<script>
+fetch("projects/images/index.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).then(all => {
+  document.querySelectorAll("li[data-shots]").forEach(li => {
+    const shots = all[li.dataset.shots];
+    if (!shots || !shots.length) return;
+    const row = document.createElement("div");
+    row.className = "shots";
+    for (const s of shots) {
+      const src = `projects/images/${encodeURIComponent(li.dataset.shots)}/${encodeURIComponent(s.file)}`;
+      const fig = document.createElement("figure");
+      const a = Object.assign(document.createElement("a"), { href: src, target: "_blank", rel: "noopener" });
+      const img = Object.assign(document.createElement("img"), { src, alt: s.caption || "", loading: "lazy" });
+      a.append(img); fig.append(a);
+      if (s.caption) fig.append(Object.assign(document.createElement("figcaption"), { textContent: s.caption }));
+      row.append(fig);
+    }
+    li.append(row);
+  });
+}).catch(() => {});
+</script>
+</body>
+</html>

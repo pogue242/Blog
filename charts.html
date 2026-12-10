@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matteo - Interesting Charts</title>
+<meta name="description" content="A card catalog of interesting charts and articles, searchable by label.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-root="" data-page="charts">
+<div class="window wide">
+<div class="inner">
+  <header id="site-header"><h1>Matteo</h1></header>
+
+  <div class="catalog-tools" role="search">
+    <input type="search" id="q" placeholder="Search titles, countries, tags, sources…" aria-label="Search the catalog">
+    <span class="years"><label for="from">Years</label> <input type="number" id="from" min="1000" max="2100" placeholder="from" aria-label="From year"> – <input type="number" id="to" min="1000" max="2100" placeholder="to" aria-label="To year"></span>
+    <select id="sort" aria-label="Sort">
+      <option value="new">Newest filed</option>
+      <option value="old">Oldest filed</option>
+      <option value="year">Latest data</option>
+      <option value="name">Title</option>
+      <option value="source">Source</option>
+      <option value="call">Call number</option>
+    </select>
+    <span id="views" class="views" role="group" aria-label="View"><button type="button" data-view="cards">Cards</button><button type="button" data-view="explorer">Explorer</button></span>
+  </div>
+  <div class="labelbar" id="labels" aria-label="Filters"></div>
+  <p class="status" id="status" aria-live="polite">Opening the catalog…</p>
+  <div class="view" id="view"></div>
+  <p style="text-align:center;margin-top:16px"><button id="more" hidden>Show more</button></p>
+
+  <dialog class="fullcard" id="full" aria-label="Catalog card"></dialog>
+
+  <footer id="site-footer"></footer>
+</div>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/catalog.js"></script>
+</body>
+</html>

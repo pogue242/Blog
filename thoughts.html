@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matteo - Random Thoughts</title>
+<meta name="description" content="Writings and random thoughts.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-root="" data-page="thoughts">
+<div class="window">
+<div class="inner">
+  <header id="site-header"><h1>Matteo</h1></header>
+
+  <div id="main"><p class="status">Loading…</p></div>
+
+  <footer id="site-footer"></footer>
+</div>
+</div>
+<script src="assets/site.js"></script>
+<script>
+window.thoughtsReady = (async function () {
+  const main = document.getElementById("main");
+  const slug = new URLSearchParams(location.search).get("p");
+  let posts = [];
+  try { posts = await (await fetch("content/thoughts/index.json", { cache: "no-cache" })).json(); } catch (e) {}
+  const attrs = p => `data-file="${MF.esc(p.file)}" data-slug="${MF.esc(p.slug)}" data-kind="${p.kind === "brief" ? "brief" : "post"}" data-title="${MF.esc(p.title)}"`;
+
+  if (slug) {
+    const post = posts.find(p => p.slug === slug);
+    if (!post) { main.innerHTML = `<h2>Not found</h2><p>No post called “${MF.esc(slug)}”. <a href="thoughts.html">Back to the list</a>.</p>`; return; }
+    const { body } = MF.frontMatter(await (await fetch(`content/thoughts/${post.file}`, { cache: "no-cache" })).text());
+    document.title = `${post.title} - Random Thoughts`;
+    main.innerHTML = `
+      <p class="small post-head" ${attrs(post)}><a href="thoughts.html">&laquo; All thoughts</a></p>
+      <article class="post">
+        <h2>${MF.esc(post.title)}</h2>
+        ${post.subtitle ? `<p class="subtitle">${MF.esc(post.subtitle)}</p>` : ""}
+        <p class="postlist"><span class="date">${MF.esc(post.date)}</span></p>
+        ${MF.md(body)}
+      </article>
+      <hr><p class="small"><a href="thoughts.html">&laquo; All thoughts</a></p>`;
+    return;
+  }
+
+  const list = ps => `<ul class="postlist">${ps.map(p => `
+      <li ${attrs(p)}><span class="date">${MF.esc(p.date)}</span> &mdash; <a href="thoughts.html?p=${encodeURIComponent(p.slug)}">${MF.esc(p.title)}</a>
+      ${p.subtitle ? `<br><span class="small muted"><i>${MF.esc(p.subtitle)}</i></span>` : ""}
+      ${p.summary ? `<br><span class="small muted">${MF.esc(p.summary)}</span>` : ""}</li>`).join("")}
+    </ul>`;
+  const full = posts.filter(p => p.kind !== "brief"), briefs = posts.filter(p => p.kind === "brief");
+  main.innerHTML = `
+    <h2>Random Thoughts</h2>
+    ${full.length ? list(full) : `<p class="muted">Nothing here yet.</p>`}
+    ${briefs.length ? `<h2>Misc / not written yet</h2>${list(briefs)}` : ""}`;
+})();
+</script>
+</body>
+</html>
