@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Household Work Structure and Poverty in NYC</title>
-<meta name="description" content="An NYC version of Matt Bruenig's Simple Math of Poverty, using ACS 2023 PUMS data.">
+<meta name="description" content="An NYC version of Matt Bruenig's Simple Math of Poverty.">
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body data-root="../../" data-page="projects">
@@ -14,88 +14,14 @@
 
   <p class="small"><a href="../../projects.html">&laquo; All projects</a></p>
   <h2>Household Work Structure and Poverty in NYC</h2>
-  <p class="muted"><i>R · survey-weighted ACS 2023 1-year PUMS · Census ACS SPM research file · CPS ASEC · Fall 2026</i></p>
 
-  <p>In <a href="https://www.peoplespolicyproject.org/2025/08/29/the-simple-math-of-poverty/">“The Simple Math of Poverty”</a>, Matt Bruenig shows that poverty in the US tracks one thing closely: how many people in a household work, compared with how many don't and can't. Most non-workers are children, old people, disabled people, students and carers. This project asks the same question for New York City and its five boroughs.</p>
+  <p>Poverty in developed countries is driven mainly by how many people in a household work, compared with how many don't (<a href="https://www.peoplespolicyproject.org/2025/08/29/the-simple-math-of-poverty/">Bruenig, “The Simple Math of Poverty”</a>). This project asks the same question for New York City and its five boroughs.</p>
 
-  <p><b>Downloads:</b>
-    <a class="btn" href="slides.pdf">Slides (PDF, 4.3 MB)</a>
-  </p>
+  <p><i>Revised version coming soon.</i></p>
 
-  <h3>What I found</h3>
-  <table class="facts">
-    <tr><th>Measure (NYC, 2023)</th><th>Value</th></tr>
-    <tr><td>Residents who worked at some point in the past year</td><td>53.5%</td></tr>
-    <tr><td>Official poverty rate, everyone</td><td>18.0%</td></tr>
-    <tr><td>Official poverty rate, non-workers</td><td>29.8%</td></tr>
-    <tr><td>Official poverty rate, workers</td><td>8.0%</td></tr>
-    <tr><td>Official poverty rate, full-time, full-year workers</td><td>2.6%</td></tr>
-    <tr><td>Residents living in a household where nobody works</td><td>15.3%</td></tr>
-  </table>
-  <p>Measured Bruenig's way (market income before benefits, SPM units, SPM poverty line), NYC's work structure looks almost exactly like the country's: 54% of New Yorkers work against 52% nationally, and the share in no-worker families is 14.8% against 16%. But NYC's market poverty is higher, because its SPM poverty line is higher. People who worked 50+ weeks are in market poverty at about twice the national rate (10.1% vs. 5%).</p>
-  <p class="small muted">Sample: 66,390 person records weighted to 8.26 million residents. Worker = age 16+ and worked at least one week in the past 12 months. Non-worker types are assigned in order: children, elderly, disabled, students, unemployed, carers, other.</p>
-
-  <h3>Charts</h3>
-
-  <figure class="figure">
-    <a href="charts/03_poverty_by_percent_household_working.png"><img loading="lazy" src="charts/03_poverty_by_percent_household_working.png" alt="Bar chart: official poverty rate falls as the share of the household that works rises."></a>
-    <figcaption>Poverty by share of the household that works.</figcaption>
-  </figure>
-  <figure class="figure">
-    <a href="charts/04_poverty_by_hours_per_member.png"><img loading="lazy" src="charts/04_poverty_by_hours_per_member.png" alt="Bar chart: poverty rate by hours worked per household member."></a>
-    <figcaption>Poverty by hours worked per household member.</figcaption>
-  </figure>
-  <figure class="figure">
-    <a href="charts/07_nonworker_composition.png"><img loading="lazy" src="charts/07_nonworker_composition.png" alt="Chart: who NYC's non-workers are, by type."></a>
-    <figcaption>Who the non-workers are.</figcaption>
-  </figure>
-  <figure class="figure">
-    <a href="charts/08_poverty_by_nonworker_type.png"><img loading="lazy" src="charts/08_poverty_by_nonworker_type.png" alt="Bar chart: poverty rate by type of non-worker."></a>
-    <figcaption>Poverty by type of non-worker.</figcaption>
-  </figure>
-  <figure class="figure">
-    <a href="charts/02_worker_share_by_borough.png"><img loading="lazy" src="charts/02_worker_share_by_borough.png" alt="Bar chart: share of residents who work, by borough."></a>
-    <figcaption>Share who work, by borough.</figcaption>
-  </figure>
-  <figure class="figure">
-    <a href="charts/12_poverty_by_work_status_and_borough.png"><img loading="lazy" src="charts/12_poverty_by_work_status_and_borough.png" alt="Bar chart: poverty for workers and non-workers in each borough."></a>
-    <figcaption>Poverty by work status and borough.</figcaption>
-  </figure>
-  <figure class="figure">
-    <a href="charts/13_puma_nonworkers_vs_poverty.png"><img loading="lazy" src="charts/13_puma_nonworkers_vs_poverty.png" alt="Scatter plot: neighborhoods (PUMAs) with more non-workers have more poverty."></a>
-    <figcaption>Each dot is a neighborhood (PUMA): share of non-workers vs. poverty.</figcaption>
-  </figure>
-  <figure class="figure">
-    <a href="charts/M01_market_poverty_by_percent_family_working.png"><img loading="lazy" src="charts/M01_market_poverty_by_percent_family_working.png" alt="Bar chart: NYC market poverty next to Bruenig's US numbers, by share of the family working."></a>
-    <figcaption>NYC (green) next to Bruenig's US numbers (red), measured his way: market poverty by share of the family working.</figcaption>
-  </figure>
-  <figure class="figure">
-    <a href="charts/M04_market_poverty_by_nonworker_type_vs_us.png"><img loading="lazy" src="charts/M04_market_poverty_by_nonworker_type_vs_us.png" alt="Bar chart: NYC vs US market poverty by non-worker type."></a>
-    <figcaption>NYC vs. US market poverty, by non-worker type.</figcaption>
-  </figure>
-
-  <details>
-    <summary>All 28 charts</summary>
-    <div class="thumbgrid" id="allcharts" style="margin-top:10px"></div>
-  </details>
-
-  <h3>How it was checked</h3>
-  <ul>
-    <li><b>Reproducing Bruenig.</b> I scored 192 definitions (year, unit, poverty line, income, age cutoffs) against 36 of his published values from the CPS ASEC files. One fits within 0.46 points on average: SPM units, the SPM line, and market income. That's the method used for every NYC-vs-US chart.</li>
-    <li><b>Group quarters.</b> Dropping dorm, prison and nursing-home residents moves most numbers by less than 1.5 points.</li>
-    <li><b>Poverty line.</b> Re-running the market poverty charts on the official line shows how much of the NYC–US gap comes from NYC's higher cost of living.</li>
-  </ul>
-
-  <p class="small"><a href="../../projects.html">&laquo; All projects</a></p>
   <footer id="site-footer"></footer>
 </div>
 </div>
 <script src="../../assets/site.js"></script>
-<script>
-const ALL = ["01_work_status_nyc","02_worker_share_by_borough","03_poverty_by_percent_household_working","04_poverty_by_hours_per_member","05a_share_by_nonworker_count","05b_poverty_by_nonworker_count","06a_share_by_worker_count","06b_poverty_by_worker_count","07_nonworker_composition","08_poverty_by_nonworker_type","09_nonworker_composition_by_borough","10_poverty_by_nonworker_type_by_borough","11_poverty_by_nonworker_count_by_borough","12_poverty_by_work_status_and_borough","13_puma_nonworkers_vs_poverty","14_percent_household_working_by_percentile","15_nonworkers_in_household_by_percentile","16_net_workers_by_percentile","17_hours_per_household_member_by_percentile","19_poverty_by_net_workers","20_poverty_matrix_workers_by_nonworkers","21_poor_population_by_nonworker_count","22_poverty_bands_by_nonworker_count","M01_market_poverty_by_percent_family_working","M02_market_poverty_by_hours_per_member","M03_nonworker_composition_vs_us","M04_market_poverty_by_nonworker_type_vs_us","M05_nyc_market_vs_after_benefits_by_type"];
-const nice = s => s.replace(/^M?\d+[ab]?_/, "").replace(/_/g, " ").replace(/\bvs us\b/, "vs. US").replace(/\bnyc\b/, "NYC").replace(/\bpuma\b/, "PUMA");
-document.getElementById("allcharts").innerHTML = ALL.map(f =>
-  `<a href="charts/${f}.png"><img loading="lazy" src="charts/${f}.png" alt="">${nice(f)}</a>`).join("");
-</script>
 </body>
 </html>
