@@ -2,6 +2,7 @@
 title: ASML Drama
 date: 2026-12-01
 summary: Draft.
+kind: brief
 ---
 
 [SCMP: Netherlands will not be dictated to, trade chief says, in fight against US MATCH Act](https://www.scmp.com/economy/global-economy/article/3376024/netherlands-will-not-be-dictated-trade-chief-says-fight-against-us-match-act)
